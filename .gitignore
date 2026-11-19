@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.vercel/
+*.tsbuildinfo
+.env*
+
+# Source image originals (optimized copies are in public/images)
+/DesKora Logo.png
+/Wesal Logo.jpg
+/siteaware logo.png
+/my pic.jpg
