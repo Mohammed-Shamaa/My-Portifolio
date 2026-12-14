@@ -41,7 +41,8 @@ html[dir=rtl] body{font-family:Cairo,sans-serif}
 .nav-links:has(.nav-pill[aria-hidden]) a.active{background:transparent}
 .nav-links a.active:after{display:none}
 .nav-pill{position:absolute;inset:3px auto 3px 0;width:var(--pill-width,0px);transform:translateX(var(--pill-x,0px));background:var(--accent);border-radius:99px;z-index:-1;transition:width .35s var(--ease),transform .35s var(--ease)}
-.header-contact{background:var(--text);color:var(--bg);white-space:nowrap;min-height:40px}
+.header-contact{background:var(--accent);color:var(--ink);white-space:nowrap;min-height:40px}
+.header-contact:hover{background:var(--bright)}
 .icon-button{min-width:44px;min-height:44px;border-radius:99px}
 .language-button{color:var(--cyan);background:var(--soft)}
 .section-wrap{width:min(1160px,calc(100% - 64px))}
