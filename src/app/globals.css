@@ -218,3 +218,5 @@ html[dir=rtl] .timeline-card ul{padding-inline-start:17px;padding-inline-end:0}
 .project-info .project-details{min-height:44px}
 [dir=rtl] .brand-name,[dir=rtl] .nav-links a,[dir=rtl] .footer-links b{font-family:Cairo,sans-serif}
 @media (max-width:360px){.footer-links{gap:9px}.project-info{padding:18px}.project-details{margin-inline-start:6px}}
+
+.project-4 .project-logo{display:grid;place-items:center;background:var(--surface);color:var(--cyan);border:1px solid var(--line)}
