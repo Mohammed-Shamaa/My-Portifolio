@@ -1,12 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowDown, ArrowUp, ArrowLeft, ArrowRight, ArrowUpRight, BriefcaseBusiness, Workflow, Check, Code2, Copy, GraduationCap, Globe2, Github, Heart, Linkedin, Mail, MapPin, Menu, Moon, Sun, X, MessageCircle, Sparkles, Layers3 } from "lucide-react";
 import { content, type Locale } from "@/data/content";
 
 import { Intro, portrait } from "./Intro";
-const technology = ["Next.js", "React", "TypeScript", "ASP.NET Core", "C#"];
+const technology = [
+  { name: "Next.js" },
+  { name: "React" },
+  { name: "n8n", automation: true },
+  { name: "TypeScript" },
+  { name: "ASP.NET Core" },
+  { name: "Playwright", automation: true },
+  { name: "C#" },
+];
 type Theme = "dark" | "light";
 const links = { github: "https://github.com/Mohammed-Shamaa", linkedin: "https://www.linkedin.com/in/mohammed-sham3a", email: "mailto:mohammedmomen177@gmail.com", whatsapp: "https://wa.me/972597744476" };
 const sections = ["top", "about", "experience", "projects", "skills", "education", "contact"] as const;
@@ -190,9 +198,19 @@ export default function Portfolio() {
           <div className="hero-actions"><a className="button button-primary" href="#projects">{t.hero.projects}<Arrow size={17} /></a><a className="button button-secondary" href="/cv.pdf" download><span className="cv-icon"><ArrowDown size={16} /></span>{t.contact.cv}</a></div>
           <div className="hero-meta"><span><BriefcaseBusiness size={15} />{t.hero.experience}</span><span><MapPin size={15} />{t.hero.location}</span></div>
         </div>
-        <div className="hero-visual" aria-label="Portrait of Mohammed Shamaa">
+        <div className="hero-visual">
           <div className="portrait-halo" /><div className="portrait-frame"><Image src={portrait} alt="Mohammed M.M. Shamaa" fill priority sizes="(max-width: 760px) 70vw, 380px" className="portrait-image" /></div>
-          {technology.map((tech) => <span className="tech-orbit" key={tech}><i />{tech}</span>)}
+          <ul className="tech-orbits" aria-label={rtl ? "تقنيات أستخدمها" : "Technologies I use"} dir="ltr">
+            {technology.map(({ name, automation }, index) => (
+              <li className="tech-orbit-track" key={name} style={{ "--orbit-angle": `${index / technology.length}turn` } as CSSProperties}>
+                <span className="tech-orbit-anchor">
+                  <span className={automation ? "tech-orbit tech-orbit-automation" : "tech-orbit"}>
+                    <i aria-hidden="true" />{name}
+                  </span>
+                </span>
+              </li>
+            ))}
+          </ul>
           <div className="float-card float-card-bottom"><span className="float-icon"><Code2 size={18} /></span><span><b>{rtl ? "الخبرة التقنية" : "Core stack"}</b><small>.NET · REST APIs · SQL</small></span></div>
           <div className="orbit orbit-one" /><div className="orbit orbit-two" /><div className="visual-caption"><span className="caption-line" />{t.hero.location}</div>
         </div>
