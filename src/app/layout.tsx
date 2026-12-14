@@ -12,8 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/", languages: { en: "/", ar: "/" } },
   openGraph: { type: "website", locale: "en_US", alternateLocale: "ar_AR", url: baseUrl, title: "Mohammed M.M. Shamaa | Full-Stack Developer", description: "Software Engineer building thoughtful web applications and AI-powered products.", siteName: "Mohammed Shamaa Portfolio", images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "Mohammed M.M. Shamaa — Full-Stack Developer" }] },
   twitter: { card: "summary_large_image", title: "Mohammed M.M. Shamaa | Full-Stack Developer", description: "Software Engineer building thoughtful web applications and AI-powered products.", images: ["/opengraph-image"] },
-  robots: { index: true, follow: true },
-  icons: { icon: "/icon.svg", apple: "/icon.svg" }
+  robots: { index: true, follow: true }
 };
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#0a0908" }, { media: "(prefers-color-scheme: light)", color: "#faf7ef" }] };
 
