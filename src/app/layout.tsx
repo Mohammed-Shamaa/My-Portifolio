@@ -15,9 +15,9 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
   icons: { icon: "/icon.svg", apple: "/icon.svg" }
 };
-export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#0b1020" }, { media: "(prefers-color-scheme: light)", color: "#f7f8fc" }] };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#0a0908" }, { media: "(prefers-color-scheme: light)", color: "#faf7ef" }] };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const personSchema = { "@context": "https://schema.org", "@type": "Person", name: "Mohammed M.M. Shamaa", jobTitle: "Full-Stack Web Developer and Software Engineer", url: baseUrl, image: `${baseUrl}/images/mohammed-shamaa.jpg`, email: "mohammedmomen177@gmail.com", address: { "@type": "PostalAddress", addressLocality: "Gaza", addressCountry: "PS" }, sameAs: ["https://github.com/Mohammed-Shamaa", "https://www.linkedin.com/in/mohammed-sham3a"] };
-  return <html lang="en" dir="ltr" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: `try{var l=localStorage.getItem('portfolio-locale');var t=localStorage.getItem('portfolio-theme');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}` }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />{children}<Analytics /></body></html>;
+  return <html lang="en" dir="ltr" suppressHydrationWarning><body><script dangerouslySetInnerHTML={{ __html: `try{if(!sessionStorage.getItem('portfolio-intro'))document.documentElement.setAttribute('data-intro','');var l=localStorage.getItem('portfolio-locale');var t=localStorage.getItem('portfolio-theme');if(l==='ar'){document.documentElement.lang='ar';document.documentElement.dir='rtl'}if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}` }} /><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }} />{children}<Analytics /></body></html>;
 }
